@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Signalfall Yard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <div id="title-screen" class="screen">
+    <header class="hero">
+      <p class="mark">SIGNALFALL YARD</p>
+      <h1>Hold the terminus.</h1>
+      <p class="lede">Void hitchhikers ride the dark rails toward your platform. Spend Sparks. Plant signal gear. Keep the last car safe.</p>
+      <div class="cta-row">
+        <button type="button" id="btn-start" class="btn primary">Open the yard</button>
+        <button type="button" id="btn-how" class="btn ghost">How to play</button>
+      </div>
+    </header>
+    <aside id="how-panel" class="how hidden" hidden>
+      <h2>How to play</h2>
+      <ul>
+        <li>Pick a unit from the rack, then tap an empty cell on the grid.</li>
+        <li><strong>Dynamo Coil</strong> mint Sparks. <strong>Signal Lamp</strong> fires down its lane. <strong>Buffer Bumper</strong> blocks. <strong>Cascade Relay</strong> hits harder.</li>
+        <li>Stop hitchhikers before they reach the left terminus. Clear the night to win.</li>
+      </ul>
+      <button type="button" id="btn-how-close" class="btn ghost">Got it</button>
+    </aside>
+  </div>
+
+  <div id="game-screen" class="screen hidden" hidden>
+    <header class="hud">
+      <div class="brand-mini">SIGNALFALL</div>
+      <div class="stat spark" title="Sparks">
+        <span class="stat-label">Sparks</span>
+        <span id="spark-count">200</span>
+      </div>
+      <div class="stat wave">
+        <span class="stat-label">Night</span>
+        <span id="wave-label">1 / 1</span>
+      </div>
+      <div class="stat progress">
+        <span class="stat-label">Inbound</span>
+        <span id="enemy-left">—</span>
+      </div>
+      <button type="button" id="btn-pause" class="btn tiny ghost">Pause</button>
+    </header>
+
+    <div class="play-wrap">
+      <div class="terminus" aria-hidden="true">
+        <span>TERMINUS</span>
+      </div>
+      <canvas id="board" width="900" height="500" role="img" aria-label="Signalfall Yard battle grid"></canvas>
+      <div class="void-edge" aria-hidden="true">
+        <span>VOID RAILS</span>
+      </div>
+    </div>
+
+    <nav class="rack" id="rack" aria-label="Unit rack"></nav>
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="overlay" class="overlay hidden" hidden>
+    <div class="card">
+      <h2 id="overlay-title">Paused</h2>
+      <p id="overlay-body"></p>
+      <div class="cta-row">
+        <button type="button" id="btn-resume" class="btn primary">Resume</button>
+        <button type="button" id="btn-restart" class="btn ghost">Restart night</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
